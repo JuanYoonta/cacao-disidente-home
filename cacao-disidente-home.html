@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cacao Disidente — Colombia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════════════════════
+   SHOPIFY THEME SYSTEM — variables & utilities
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  /* Shopify color system mapped to Cacao palette */
+  --color-background: 250, 247, 242;          /* off-white */
+  --color-foreground: 26, 15, 8;              /* brown-deep text */
+  --color-shadow: 26, 15, 8;
+  --color-link: 92, 61, 30;                   /* brown-mid */
+  --color-button: 201, 169, 110;              /* gold */
+  --color-button-text: 42, 26, 14;            /* brown-deep */
+  --color-secondary-button: 42, 26, 14;
+  --color-secondary-button-text: 232, 213, 168;
+
+  /* Typography */
+  --font-heading-family: 'Playfair Display', Georgia, serif;
+  --font-heading-style: normal;
+  --font-heading-weight: 400;
+  --font-heading-scale: 1;
+  --font-body-family: 'Barlow', sans-serif;
+  --font-body-style: normal;
+  --font-body-weight: 400;
+  --font-body-weight-bold: 600;
+  --font-body-scale: 1;
+
+  /* Shopify spacing */
+  --page-width: 1400px;
+  --page-width-margin: 0px;
+  --spacing-sections-mobile: 0px;
+  --spacing-sections-desktop: 0px;
+
+  /* Grid */
+  --grid-mobile-horizontal-spacing: 3px;
+  --grid-mobile-vertical-spacing: 3px;
+  --grid-desktop-horizontal-spacing: 3px;
+  --grid-desktop-vertical-spacing: 3px;
+
+  /* Buttons */
+  --buttons-radius: 0px;
+  --buttons-radius-outset: 0px;
+  --buttons-border-width: 0px;
+  --buttons-border-opacity: 1;
+  --buttons-shadow-opacity: 0;
+  --buttons-shadow-horizontal-offset: 0px;
+  --buttons-shadow-vertical-offset: 0px;
+  --buttons-shadow-blur-radius: 0px;
+  --buttons-border-offset: 0px;
+
+  /* Inputs */
+  --inputs-radius: 0px;
+  --inputs-radius-outset: 0px;
+  --inputs-border-width: 1px;
+  --inputs-border-opacity: 0.25;
+  --inputs-shadow-opacity: 0;
+  --inputs-shadow-horizontal-offset: 0px;
+  --inputs-shadow-vertical-offset: 0px;
+  --inputs-shadow-blur-radius: 0px;
+  --inputs-margin-offset: 0px;
+
+  /* Cards */
+  --product-card-corner-radius: 0px;
+  --product-card-border-width: 0px;
+  --product-card-border-opacity: 0;
+  --product-card-shadow-opacity: 0;
+  --product-card-shadow-horizontal-offset: 0px;
+  --product-card-shadow-vertical-offset: 0px;
+  --product-card-shadow-blur-radius: 0px;
+  --product-card-image-padding: 0px;
+  --product-card-text-alignment: left;
+
+  /* Media */
+  --media-radius: 0px;
+  --media-border-width: 0px;
+  --media-border-opacity: 0;
+  --media-shadow-opacity: 0;
+  --media-shadow-horizontal-offset: 0px;
+  --media-shadow-vertical-offset: 0px;
+  --media-shadow-blur-radius: 0px;
+
+  /* Text boxes */
+  --text-boxes-radius: 0px;
+  --text-boxes-border-width: 0px;
+  --text-boxes-border-opacity: 0;
+  --text-boxes-shadow-opacity: 0;
+  --text-boxes-shadow-horizontal-offset: 0px;
+  --text-boxes-shadow-vertical-offset: 0px;
+  --text-boxes-shadow-blur-radius: 0px;
+
+  /* Badge */
+  --badge-corner-radius: 0px;
+
+  /* Popup */
+  --popup-corner-radius: 0px;
+  --popup-border-opacity: 0.1;
+  --popup-border-width: 1px;
+  --popup-shadow-opacity: 0.05;
+  --popup-shadow-horizontal-offset: 0px;
+  --popup-shadow-vertical-offset: 4px;
+  --popup-shadow-blur-radius: 8px;
+
+  /* Cacao brand tokens */
+  --cream: #F5F0E8;
+  --cream-dark: #EDE6D6;
+  --brown-deep: #2A1A0E;
+  --brown-mid: #5C3D1E;
+  --brown-light: #8B6340;
+  --gold: #C9A96E;
+  --gold-light: #E8D5A8;
+  --off-white: #FAF7F2;
+  --text-main: #1A0F08;
+  --text-muted: #7A6A5A;
+
+  /* Shopify duration */
+  --duration-short: 100ms;
+  --duration-default: 200ms;
+  --duration-medium: 300ms;
+  --duration-long: 500ms;
+  --duration-extra-long: 600ms;
+
+  /* Focus */
+  --focused-base-outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
+  --focused-base-outline-offset: 0.3rem;
+  --focused-base-box-shadow: 0 0 0 0.3rem rgb(var(--color-background)), 0 0 0.5rem 0.4rem rgba(var(--color-foreground), 0.3);
+
+  /* Alpha */
+  --alpha-button-background: 1;
+  --alpha-button-border: 1;
+  --alpha-link: 0.85;
+  --alpha-badge-border: 0.1;
+}
+
+/* ── Shopify base resets ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body-family);
+  font-style: var(--font-body-style);
+  font-weight: var(--font-body-weight);
+  font-size: 1.5rem;
+  letter-spacing: 0.06rem;
+  line-height: calc(1 + 0.8 / var(--font-body-scale));
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  overflow-x: hidden;
+}
+::selection { background-color: rgba(var(--color-foreground), 0.15); }
+.hidden { display: none !important; }
+.visually-hidden { position: absolute !important; overflow: hidden; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; clip: rect(0 0 0 0); }
+*:focus { outline: 0; box-shadow: none !important; }
+*:focus-visible { outline: none; outline-offset: 0; box-shadow: none !important; }
+.focused { outline: var(--focused-base-outline); outline-offset: var(--focused-base-outline-offset); box-shadow: var(--focused-base-box-shadow); }
+
+/* ── Shopify heading scale ── */
+h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: calc(var(--font-heading-scale) * 0.06rem);
+  color: rgb(var(--color-foreground));
+  line-height: calc(1 + 0.3 / max(1, var(--font-heading-scale)));
+  word-break: break-word;
+}
+h1, .h1 { font-size: calc(var(--font-heading-scale) * 3rem); }
+@media (min-width: 750px) { h1, .h1 { font-size: calc(var(--font-heading-scale) * 4rem); } }
+h2, .h2 { font-size: calc(var(--font-heading-scale) * 2rem); }
+@media (min-width: 750px) { h2, .h2 { font-size: calc(var(--font-heading-scale) * 2.4rem); } }
+h3, .h3 { font-size: calc(var(--font-heading-scale) * 1.7rem); }
+@media (min-width: 750px) { h3, .h3 { font-size: calc(var(--font-heading-scale) * 1.8rem); } }
+
+/* ── Shopify button system ── */
+.button {
+  display: inline-flex; justify-content: center; align-items: center;
+  border: 0; cursor: pointer; font: inherit;
+  font-size: 1.5rem; letter-spacing: 0.1rem;
+  line-height: calc(1 + 0.2 / var(--font-body-scale));
+  text-decoration: none; -webkit-appearance: none; appearance: none;
+  color: rgb(var(--color-button-text));
+  background-color: rgba(var(--color-button), var(--alpha-button-background));
+  min-width: calc(12rem + var(--buttons-border-width) * 2);
+  min-height: calc(4.5rem + var(--buttons-border-width) * 2);
+  border-radius: var(--buttons-radius-outset);
+  position: relative;
+  transition: box-shadow var(--duration-short) ease, transform var(--duration-short) ease;
+}
+.button:hover { transform: translateY(-2px); }
+.button--secondary {
+  background-color: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(245,240,232,0.32);
+  min-width: auto;
+}
+.button--secondary:hover { border-color: var(--gold); color: var(--gold); transform: none; }
+.button:disabled, .button[aria-disabled="true"] { cursor: not-allowed; opacity: 0.5; }
+.button--full-width { display: flex; width: 100%; }
+
+/* ── Shopify badge ── */
+.badge {
+  border: 1px solid transparent; border-radius: var(--badge-corner-radius);
+  display: inline-block; font-size: 1.2rem; letter-spacing: 0.1rem;
+  line-height: 1; padding: 0.5rem 1.3rem 0.6rem;
+  text-align: center;
+  background-color: var(--brown-deep);
+  color: var(--gold);
+  word-break: break-word;
+}
+
+/* ── Shopify media ── */
+.media {
+  display: block;
+  background-color: rgba(var(--color-foreground), 0.06);
+  position: relative; overflow: hidden;
+}
+.media > * { display: block; max-width: 100%; position: absolute; top: 0; left: 0; height: 100%; width: 100%; }
+.media > img { object-fit: cover; object-position: center; transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.media--portrait { padding-bottom: 125%; }
+.media--square { padding-bottom: 100%; }
+.media--landscape { padding-bottom: 66.6%; }
+
+/* ── Shopify grid ── */
+.grid {
+  display: flex; flex-wrap: wrap; margin-bottom: 0; padding: 0;
+  list-style: none;
+  column-gap: var(--grid-desktop-horizontal-spacing);
+  row-gap: var(--grid-desktop-vertical-spacing);
+}
+.grid__item { flex-grow: 1; flex-shrink: 0; }
+
+/* ── Underlined links ── */
+.underlined-link {
+  color: rgba(var(--color-link), var(--alpha-link));
+  text-underline-offset: 0.3rem;
+  text-decoration-thickness: 0.1rem;
+  transition: text-decoration-thickness ease 100ms;
+}
+.underlined-link:hover { color: rgb(var(--color-link)); text-decoration-thickness: 0.2rem; }
+
+/* ── Caption ── */
+.caption-with-letter-spacing {
+  font-size: 1rem; letter-spacing: 0.13rem;
+  line-height: calc(1 + 0.2 / var(--font-body-scale));
+  text-transform: uppercase;
+}
+
+/* ── Announce bar (utility-bar mapped) ── */
+.announcement-bar {
+  background: var(--brown-deep);
+  color: var(--gold-light);
+  width: 100%; display: flex;
+  justify-content: center; align-items: center;
+}
+.announcement-bar__message {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem; letter-spacing: 0.3rem;
+  text-align: center; padding: 1rem 2rem;
+  text-transform: uppercase; margin: 0;
+  color: var(--gold-light);
+}
+
+/* ── Header / Nav ── */
+.header-wrapper {
+  background-color: rgb(var(--color-background));
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
+  position: sticky; top: 0; z-index: 200;
+}
+.header {
+  display: grid;
+  grid-template-areas: "left-icons heading icons";
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 5rem; height: 7.2rem;
+}
+.header__heading { margin: 0; line-height: 0; grid-area: heading; }
+.header__heading-link {
+  display: inline-block; padding: 0.5rem;
+  text-decoration: none;
+}
+.header__heading-link .brand-name {
+  font-family: var(--font-heading-family);
+  font-size: 2.1rem; font-weight: 600;
+  color: var(--brown-deep); letter-spacing: 0.1rem;
+  display: block; text-align: center; line-height: 1.2;
+}
+.header__heading-link .brand-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem; letter-spacing: 0.5rem;
+  text-transform: uppercase; color: var(--gold);
+  display: block; text-align: center;
+}
+.header__inline-menu { grid-area: left-icons; display: flex; align-items: center; }
+.list-menu--inline { display: flex; flex-wrap: wrap; gap: 3.6rem; list-style: none; }
+.header__menu-item {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.2rem; letter-spacing: 0.25rem;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.75);
+  text-decoration: none; font-weight: 500;
+  transition: color var(--duration-default);
+  padding: 0.4rem 0;
+}
+.header__menu-item:hover { color: rgb(var(--color-foreground)); }
+.header__icons { display: flex; grid-area: icons; justify-self: end; align-items: center; gap: 2.4rem; }
+.header__icon {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem; letter-spacing: 0.2rem;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.7);
+  text-decoration: none;
+}
+.header__icon--cart {
+  background: var(--brown-deep); color: var(--gold-light) !important;
+  padding: 0.8rem 2rem; font-size: 1.1rem;
+}
+@media (max-width: 989px) {
+  .header { padding: 0 2rem; }
+  .header__inline-menu { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════════
+   CACAO DISIDENTE — Sections
+   ═══════════════════════════════════════════════════════ */
+
+/* ── 1. BANNER HERO ── */
+.section-hero {
+  position: relative; width: 100%;
+  height: 92vh; min-height: 58rem;
+  background: var(--brown-deep);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(140deg, #160904 0%, #3a1d0c 45%, #241508 100%);
+}
+.hero-texture {
+  position: absolute; inset: 0; opacity: 0.055;
+  background-image: repeating-linear-gradient(45deg,transparent,transparent 2px,rgba(201,169,110,0.45) 2px,rgba(201,169,110,0.45) 4px);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; padding: 0 2.4rem;
+  animation: fadeUp var(--duration-extra-long) ease both;
+}
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem; letter-spacing: 0.6rem;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 2.2rem;
+}
+.hero-title {
+  font-family: var(--font-heading-family);
+  font-size: clamp(5.2rem, 8.5vw, 10.4rem);
+  font-weight: 400; color: var(--cream); line-height: 1.02;
+}
+.hero-title em { color: var(--gold); font-style: italic; }
+.hero-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem; letter-spacing: 0.4rem; text-transform: uppercase;
+  color: rgba(245,240,232,0.45); margin-top: 2.2rem; margin-bottom: 4.4rem;
+}
+.hero-ctas { display: flex; gap: 1.6rem; justify-content: center; flex-wrap: wrap; }
+.hero-scroll {
+  position: absolute; bottom: 3.4rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.9rem;
+  color: rgba(245,240,232,0.3);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; letter-spacing: 0.4rem; text-transform: uppercase;
+  animation: pulse 2.5s infinite;
+}
+.scroll-line { width: 1px; height: 4.2rem; background: linear-gradient(to bottom,rgba(201,169,110,0.7),transparent); }
+
+/* ── 2. RICH TEXT ── */
+.section-rich-text {
+  background: var(--cream);
+  padding: 5.2rem 4.8rem 6.8rem; text-align: center;
+}
+.section-rich-text p {
+  font-family: var(--font-body-family);
+  font-size: 1.7rem; line-height: 1.85;
+  color: var(--brown-mid); max-width: 76rem;
+  margin: 0 auto; font-weight: 300; letter-spacing: 0.02rem;
+}
+
+/* ── 3. SECTORES ── */
+.section-sectors {
+  display: grid; grid-template-columns: repeat(4,1fr); min-height: 74vh;
+}
+.sector-card {
+  position: relative; overflow: hidden; cursor: pointer;
+  display: flex; align-items: flex-end; min-height: 50rem;
+  border-right: 0.1rem solid rgba(245,240,232,0.05);
+  transition: flex var(--duration-long) ease;
+}
+.sector-card:last-child { border-right: none; }
+.sector-card:hover .sector-img { transform: scale(1.06); }
+.sector-card:hover .sector-cta { border-color: var(--gold); color: var(--gold); }
+.sector-img {
+  position: absolute; inset: 0;
+  transition: transform 0.85s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.sector-img.restaurante { background: linear-gradient(168deg,#1e0a04 0%,#4a1808 45%,#280e05 100%); }
+.sector-img.corporativo { background: linear-gradient(168deg,#0c1016 0%,#1c2a38 45%,#0e1820 100%); }
+.sector-img.institucional { background: linear-gradient(168deg,#12100a 0%,#2e2814 45%,#1a1808 100%); }
+.sector-img.hotel { background: linear-gradient(168deg,#100e18 0%,#261e3c 45%,#140e28 100%); }
+.sector-img::before { content:''; position:absolute; inset:0; opacity:0.2; }
+.sector-img.restaurante::before { background: radial-gradient(ellipse at 50% 25%,rgba(200,110,50,0.7) 0%,transparent 60%); }
+.sector-img.corporativo::before { background: radial-gradient(ellipse at 50% 25%,rgba(70,120,180,0.6) 0%,transparent 60%); }
+.sector-img.institucional::before { background: radial-gradient(ellipse at 50% 25%,rgba(160,145,70,0.6) 0%,transparent 60%); }
+.sector-img.hotel::before { background: radial-gradient(ellipse at 50% 25%,rgba(150,90,200,0.5) 0%,transparent 60%); }
+.sector-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top,rgba(6,2,1,0.93) 0%,rgba(6,2,1,0.28) 55%,transparent 100%);
+}
+.sector-num {
+  position: absolute; top: 2.8rem; right: 2.4rem;
+  font-family: var(--font-heading-family);
+  font-size: 8.8rem; font-weight: 600;
+  color: rgba(245,240,232,0.05); line-height: 1;
+  pointer-events: none; user-select: none;
+}
+.sector-content { position: relative; z-index: 2; padding: 3.8rem 3.4rem; width: 100%; }
+.sector-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; letter-spacing: 0.4rem; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.9rem; display: block; opacity: 0.8;
+}
+.sector-title {
+  font-family: var(--font-heading-family);
+  font-size: 2.8rem; font-weight: 400; color: var(--cream); line-height: 1.1; margin-bottom: 1.1rem;
+}
+.sector-desc {
+  font-size: 1.2rem;
+  color: rgba(245,240,232,0.52); line-height: 1.7; margin-bottom: 2.2rem;
+}
+.sector-cta {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem; letter-spacing: 0.3rem; text-transform: uppercase;
+  color: rgba(245,240,232,0.45); text-decoration: none;
+  border-bottom: 0.1rem solid rgba(245,240,232,0.18); padding-bottom: 0.3rem;
+  transition: border-color var(--duration-medium), color var(--duration-medium); display: inline-block;
+}
+
+/* ── 4. COLLECTION LIST ── */
+.section-collection-list {
+  background: var(--cream); padding: 6.4rem 4.8rem;
+}
+.title-wrapper-with-link {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap;
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
+  padding-bottom: 1.8rem;
+}
+.title-wrapper-with-link .title {
+  font-family: var(--font-heading-family);
+  font-size: calc(var(--font-heading-scale) * 3.6rem);
+  font-weight: 400; color: var(--brown-deep); margin: 0;
+}
+.link-with-icon {
+  display: inline-flex; align-items: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem; letter-spacing: 0.3rem; text-transform: uppercase;
+  color: var(--brown-mid); text-decoration: none;
+  transition: color var(--duration-default);
+  font-weight: 600; white-space: nowrap;
+}
+.link-with-icon:hover { color: var(--brown-deep); }
+
+.collection-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 0.3rem;
+}
+.collection-card {
+  position: relative; overflow: hidden; cursor: pointer;
+  min-height: 42rem; display: flex; align-items: flex-end;
+}
+.collection-card:hover .col-img { transform: scale(1.05); }
+.col-img { position: absolute; inset: 0; transition: transform var(--duration-long) ease; }
+.col-img.barras { background: linear-gradient(150deg,#3a1808 0%,#7a3215 50%,#3a1808 100%); }
+.col-img.ensamblajes { background: linear-gradient(150deg,#1a1808 0%,#3a3215 50%,#201e0a 100%); }
+.col-img.composiciones { background: linear-gradient(150deg,#0a1820 0%,#1a3040 50%,#0a1820 100%); }
+.col-img::after { content:''; position:absolute; inset:0; opacity:0.15; }
+.col-img.barras::after { background: radial-gradient(ellipse at 50% 30%,rgba(201,150,80,0.6) 0%,transparent 65%); }
+.col-img.ensamblajes::after { background: radial-gradient(ellipse at 50% 30%,rgba(160,150,60,0.5) 0%,transparent 65%); }
+.col-img.composiciones::after { background: radial-gradient(ellipse at 50% 30%,rgba(80,130,170,0.5) 0%,transparent 65%); }
+.col-overlay { position: absolute; inset: 0; background: linear-gradient(to top,rgba(8,3,1,0.9) 0%,rgba(8,3,1,0.15) 55%,transparent 100%); }
+.col-content { position: relative; z-index: 2; padding: 3.6rem 3.2rem; width: 100%; }
+.col-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; letter-spacing: 0.4rem; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.8rem; display: block; opacity: 0.8;
+}
+.col-title {
+  font-family: var(--font-heading-family);
+  font-size: 2.4rem; font-weight: 400; color: var(--cream); line-height: 1.1; margin-bottom: 1rem;
+}
+.col-desc { font-size: 1.2rem; color: rgba(245,240,232,0.55); line-height: 1.65; margin-bottom: 2rem; }
+.col-link {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem; letter-spacing: 0.3rem; text-transform: uppercase;
+  color: var(--gold); text-decoration: none;
+  border-bottom: 0.1rem solid rgba(201,169,110,0.3); padding-bottom: 0.3rem;
+  transition: border-color var(--duration-default);
+}
+.col-link:hover { border-color: var(--gold); }
+
+/* ── 5. SPLIT: video + texto ── */
+.section-split {
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 56vh;
+}
+.split-media {
+  position: relative; overflow: hidden; background: var(--brown-deep);
+  min-height: 40rem; display: flex; align-items: center; justify-content: center;
+}
+.split-media .media { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; }
+.video-placeholder {
+  width: 100%; height: 100%; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 1.6rem;
+}
+.video-placeholder.v1 { background: linear-gradient(145deg,#1a0a04 0%,#3d1a08 60%,#261008 100%); }
+.deferred-media__poster-button {
+  width: 6.4rem; height: 6.4rem; border-radius: 50%;
+  border: 0.1rem solid rgba(201,169,110,0.5);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: border-color var(--duration-default);
+  background: transparent;
+}
+.deferred-media__poster-button::after {
+  content:''; border-top: 1rem solid transparent;
+  border-bottom: 1rem solid transparent;
+  border-left: 1.6rem solid var(--gold); margin-left: 0.4rem;
+}
+.deferred-media__poster-button:hover { border-color: var(--gold); }
+.video-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; letter-spacing: 0.4rem;
+  text-transform: uppercase; color: rgba(201,169,110,0.4);
+}
+.split-text {
+  background: var(--cream-dark);
+  display: flex; flex-direction: column; justify-content: center; padding: 7.2rem 6.4rem;
+}
+.split-text.dark { background: var(--brown-deep); }
+.split-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; letter-spacing: 0.5rem;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; opacity: 0.85;
+}
+.split-heading {
+  font-family: var(--font-heading-family);
+  font-size: calc(var(--font-heading-scale) * 3.8rem);
+  font-weight: 400; line-height: 1.12; margin-bottom: 2.2rem;
+  color: rgb(var(--color-foreground));
+}
+.split-text.dark .split-heading { color: var(--cream); }
+.split-heading em { color: var(--gold); font-style: italic; }
+.split-body {
+  font-size: 1.4rem; line-height: 1.85;
+  color: rgba(var(--color-foreground), 0.6); margin-bottom: 3.6rem;
+}
+.split-text.dark .split-body { color: rgba(245,240,232,0.6); }
+
+/* ── 6. PRODUCT GRID ── */
+.section-products {
+  padding: 8rem 4.8rem;
+  background: var(--cream);
+}
+.section-products--alt { background: var(--off-white); }
+
+.product-card-wrapper { cursor: pointer; }
+.card {
+  position: relative; overflow: hidden;
+  background: var(--off-white);
+  transition: transform var(--duration-medium) ease;
+}
+.card:hover { transform: translateY(-0.4rem); box-shadow: 0 1.4rem 3.6rem rgba(var(--color-shadow),0.1); }
+.card:hover .card__add { opacity: 1; transform: translateY(0); }
+.card__media { width: 100%; aspect-ratio: 3/4; position: relative; overflow: hidden; }
+.card__media.p1 { background: linear-gradient(145deg,#f0e4cc,#d4bc84); }
+.card__media.p2 { background: linear-gradient(145deg,#e8d2b8,#c89060); }
+.card__media.p3 { background: linear-gradient(145deg,#c8b07a,#9a7038); }
+.card__media.p4 { background: linear-gradient(145deg,#dcd0bc,#bca474); }
+.card__media.ptaza  { background: linear-gradient(145deg,#2a1808,#5c3010); }
+.card__media.ptaza2 { background: linear-gradient(145deg,#1e0e04,#4a2808); }
+.card__media.ptaza3 { background: linear-gradient(145deg,#14100a,#382410); }
+.card__media-inner {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; position: absolute; inset: 0;
+}
+.card__badge {
+  position: absolute; top: 1.3rem; right: 1.3rem;
+}
+.card__media-num {
+  font-family: var(--font-heading-family);
+  font-size: 6rem; color: rgba(42,26,14,0.07);
+  font-weight: 600; pointer-events: none;
+}
+.card__media-num.light { color: rgba(245,240,232,0.1); font-size: 5.2rem; }
+.card__information { padding: 1.8rem 1.6rem 2.2rem; border-top: 0.1rem solid rgba(var(--color-foreground),0.06); }
+.card__vendor {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; letter-spacing: 0.3rem;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem;
+  display: block;
+}
+.card__heading { font-size: 1.7rem; color: var(--brown-deep); margin-bottom: 0.5rem; }
+.card__description { font-size: 1.15rem; color: rgba(var(--color-foreground),0.55); line-height: 1.6; margin-bottom: 1.4rem; font-style: italic; }
+.card__bottom { display: flex; align-items: center; justify-content: space-between; }
+.price { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 600; color: var(--brown-deep); }
+.card__add {
+  background: var(--brown-deep); color: var(--gold-light);
+  border: none; padding: 0.8rem 1.6rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; letter-spacing: 0.2rem; text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0; transform: translateY(0.4rem);
+  transition: opacity var(--duration-medium), transform var(--duration-medium);
+}
+.card__add:hover { background: var(--brown-mid); }
+.card__add.agotado { opacity: 1; transform: none; background: var(--brown-light); cursor: default; }
+
+.products-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 0.3rem;
+}
+.products-grid--four { grid-template-columns: repeat(4,1fr); }
+
+/* ── 7. VISÍTANOS — split text + image ── */
+.section-visit {
+  display: grid; grid-template-columns: 40fr 60fr; min-height: 52vh;
+}
+.visit-text {
+  background: var(--brown-deep);
+  display: flex; flex-direction: column; justify-content: center; padding: 7.2rem 6rem;
+}
+.visit-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; letter-spacing: 0.5rem;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; opacity: 0.8;
+}
+.visit-title {
+  font-family: var(--font-heading-family);
+  font-size: calc(var(--font-heading-scale) * 3.8rem);
+  font-weight: 400; color: var(--cream); line-height: 1.12; margin-bottom: 2rem;
+}
+.visit-title em { font-style: italic; color: var(--gold); }
+.visit-body {
+  font-size: 1.4rem; line-height: 1.85;
+  color: rgba(245,240,232,0.58); margin-bottom: 3.6rem; max-width: 34rem;
+}
+.visit-media {
+  background: linear-gradient(145deg,#2a1808 0%,#5c3215 50%,#3a200a 100%);
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  min-height: 36rem;
+  padding: 2rem 2.4rem;
+}
+.visit-media::after { content:''; position:absolute; inset:0; opacity:0.12; background: radial-gradient(ellipse at 60% 40%,rgba(201,160,80,0.6) 0%,transparent 60%); }
+.visit-media-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; letter-spacing: 0.4rem;
+  text-transform: uppercase; color: rgba(245,240,232,0.1);
+  position: relative; z-index: 1;
+}
+
+/* ── 8. MARQUEE BAR ── */
+.section-marquee {
+  background: var(--cream-dark); padding: 3rem 0; overflow: hidden;
+  border-top: 0.1rem solid rgba(var(--color-foreground),0.1);
+  border-bottom: 0.1rem solid rgba(var(--color-foreground),0.1);
+}
+.marquee__fixed-label {
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; letter-spacing: 0.5rem;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.6rem;
+}
+.marquee__track-wrap { overflow: hidden; }
+.marquee__track {
+  display: flex; animation: ticker 28s linear infinite; white-space: nowrap;
+}
+.marquee__item {
+  font-family: var(--font-heading-family);
+  font-size: 2.2rem; color: var(--brown-deep);
+  padding: 0 4.4rem;
+  display: inline-flex; align-items: center; gap: 4.4rem; flex-shrink: 0;
+}
+.marquee__dot {
+  width: 0.5rem; height: 0.5rem; border-radius: 50%;
+  background: var(--gold); display: inline-block; flex-shrink: 0;
+}
+
+/* ── 9. FAQ ── */
+.section-faq {
+  padding: 9.6rem 4.8rem; background: var(--off-white);
+  display: grid; grid-template-columns: 1fr 1.7fr; gap: 9.6rem; align-items: start;
+}
+.faq__intro-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; letter-spacing: 0.5rem;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 1.8rem;
+}
+.faq__intro-title {
+  font-family: var(--font-heading-family);
+  font-size: calc(var(--font-heading-scale) * 3.8rem);
+  font-weight: 400; color: var(--brown-deep); line-height: 1.18;
+}
+.faq__intro-sub { margin-top: 2.2rem; font-size: 1.3rem; color: var(--text-muted); line-height: 1.75; }
+
+details.faq-item { border-bottom: 0.1rem solid rgba(var(--color-foreground),0.1); }
+details.faq-item:first-of-type { border-top: 0.1rem solid rgba(var(--color-foreground),0.1); }
+summary.faq-question {
+  font-family: var(--font-body-family);
+  font-size: 1.35rem; font-weight: 500; color: var(--brown-deep);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 2rem; padding: 2.4rem 0; cursor: pointer; list-style: none;
+  user-select: none; transition: color var(--duration-default);
+}
+summary.faq-question:hover { color: var(--brown-mid); }
+summary.faq-question::-webkit-details-marker { display: none; }
+.faq-icon {
+  width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  border: 0.1rem solid rgba(var(--color-foreground),0.16);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 1.6rem; color: var(--brown-mid);
+  font-weight: 300; transition: transform var(--duration-medium), color var(--duration-medium), border-color var(--duration-medium);
+  line-height: 1;
+}
+details[open] .faq-icon { transform: rotate(45deg); color: var(--gold); border-color: var(--gold); }
+.faq-answer {
+  font-size: 1.3rem; color: var(--text-muted); line-height: 1.8;
+  padding-bottom: 2.4rem; padding-right: 3rem;
+  animation: fadeUp var(--duration-medium) ease;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--brown-deep); padding: 7.2rem 4.8rem 4rem;
+  color: rgba(245,240,232,0.55);
+}
+.footer__grid {
+  display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 5.6rem; margin-bottom: 5.6rem;
+}
+.footer__brand { font-family: var(--font-heading-family); font-size: 2.4rem; color: var(--cream); margin-bottom: 0.5rem; font-weight: 400; }
+.footer__brand-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem; letter-spacing: 0.5rem;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 1.8rem;
+}
+.footer__tagline { font-size: 1.3rem; line-height: 1.75; color: rgba(245,240,232,0.42); max-width: 28rem; }
+.footer__langs { display: flex; gap: 1rem; margin-top: 2.2rem; }
+.footer__lang {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem; letter-spacing: 0.2rem; text-transform: uppercase;
+  color: rgba(245,240,232,0.3); text-decoration: none;
+  transition: color var(--duration-default); border-bottom: 0.1rem solid transparent;
+}
+.footer__lang:hover, .footer__lang.active { color: var(--gold); border-color: var(--gold); }
+.footer__col-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; letter-spacing: 0.4rem;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 2rem;
+}
+.footer__links { list-style: none; }
+.footer__links li { margin-bottom: 1rem; }
+.footer__links a { font-size: 1.3rem; color: rgba(245,240,232,0.48); text-decoration: none; transition: color var(--duration-default); }
+.footer__links a:hover { color: var(--cream); }
+.footer__divider { border: none; border-top: 0.1rem solid rgba(245,240,232,0.07); margin-bottom: 2.4rem; }
+.footer__bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem; letter-spacing: 0.2rem;
+  color: rgba(245,240,232,0.22); text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════ */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(2.6rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:.9} }
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes animateMenuOpen { 0%{opacity:0;transform:translateY(-1.5rem)} 100%{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0.01} to{opacity:1} }
+@keyframes slideIn { from{transform:translateY(2rem);opacity:0.01} to{transform:translateY(0);opacity:1} }
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .section-sectors { grid-template-columns: 1fr 1fr; }
+  .sector-card { min-height: 34rem; border-right: none; border-bottom: 0.1rem solid rgba(245,240,232,0.05); }
+  .products-grid { grid-template-columns: repeat(3,1fr); }
+  .products-grid--four { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 749px) {
+  .section-rich-text { padding: 4rem 2.4rem 5.2rem; }
+  .section-rich-text p { font-size: 1.5rem; }
+  .section-split { grid-template-columns: 1fr; }
+  .collection-grid { grid-template-columns: 1fr; }
+  .section-products { padding: 4.8rem 2.4rem; }
+  .products-grid, .products-grid--four { grid-template-columns: 1fr 1fr; }
+  .section-visit { grid-template-columns: 1fr; }
+  .section-faq { grid-template-columns: 1fr; gap: 4rem; padding: 6.4rem 2.4rem; }
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 3.6rem; }
+  .section-collection-list { padding: 4.8rem 2.4rem; }
+}
+@media (max-width: 480px) {
+  .section-sectors { grid-template-columns: 1fr; }
+  .products-grid, .products-grid--four { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─────────────────────────────────────────────
+     ANNOUNCEMENT BAR — utility-bar
+     ───────────────────────────────────────────── -->
+<div class="announcement-bar">
+  <p class="announcement-bar__message">
+    Tienda física en Bogotá &nbsp;·&nbsp; Catas, talleres y experiencias de cacao
+  </p>
+</div>
+
+<!-- ─────────────────────────────────────────────
+     HEADER — section-header
+     ───────────────────────────────────────────── -->
+<div class="header-wrapper">
+  <header class="header">
+
+    <nav class="header__inline-menu">
+      <ul class="list-menu--inline">
+        <li><a href="#tienda" class="header__menu-item">Tienda</a></li>
+        <li><a href="#primero" class="header__menu-item">Primero Cacao</a></li>
+        <li><a href="#tree" class="header__menu-item">Tree to Table</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__heading">
+      <a href="#" class="header__heading-link">
+        <span class="brand-name">Cacao Disidente</span>
+        <span class="brand-sub">Colombia</span>
+      </a>
+    </div>
+
+    <div class="header__icons">
+      <a href="#" class="header__icon">ES / EN / IT</a>
+      <a href="#" class="header__icon header__icon--cart">Carrito (0)</a>
+    </div>
+
+  </header>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     1. BANNER HERO — banner_hero_B4YQnz
+     ═══════════════════════════════════════════ -->
+<section class="section-hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow caption-with-letter-spacing">Cacao Makers · Colombia · Tree to Table</p>
+    <h1 class="hero-title">El cacao<br>en su<br><em>estado puro.</em></h1>
+    <p class="hero-sub caption-with-letter-spacing">Origen · Proceso · Gastronomía</p>
+    <div class="hero-ctas">
+      <a href="#tienda" class="button">Ver colección</a>
+      <a href="#primero" class="button button--secondary">Primero Cacao</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Explorar</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     2. RICH TEXT — rich_text_L7dBg7
+     ═══════════════════════════════════════════ -->
+<section class="section-rich-text">
+  <p>
+    Cacao Disidente investiga, selecciona y transforma los cacaos más singulares de Colombia para revelar chocolates de complejidad aromática y una identidad sensorial inconfundible. Cada origen se trabaja con rigor técnico y una visión contemporánea que honra su origen y a las comunidades que lo hacen posible.
+  </p>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     3. SECTORES — Restaurante · Corporativo · Institucional · Hotel
+     ═══════════════════════════════════════════ -->
+<section class="section-sectors">
+
+  <div class="sector-card">
+    <div class="sector-img restaurante"></div>
+    <div class="sector-overlay"></div>
+    <span class="sector-num">01</span>
+    <div class="sector-content">
+      <span class="sector-tag caption-with-letter-spacing">Gastronomía</span>
+      <h2 class="sector-title">Restaurante</h2>
+      <p class="sector-desc">Cacao de especialidad para chefs y cocinas de alta gastronomía. Trabajamos con los mejores restaurantes del país.</p>
+      <a href="#" class="sector-cta">Conocer más</a>
+    </div>
+  </div>
+
+  <div class="sector-card">
+    <div class="sector-img corporativo"></div>
+    <div class="sector-overlay"></div>
+    <span class="sector-num">02</span>
+    <div class="sector-content">
+      <span class="sector-tag caption-with-letter-spacing">Empresas</span>
+      <h2 class="sector-title">Corporativo</h2>
+      <p class="sector-desc">Regalos empresariales y experiencias de cacao para equipos y clientes. Personalizamos cada detalle.</p>
+      <a href="#" class="sector-cta">Conocer más</a>
+    </div>
+  </div>
+
+  <div class="sector-card">
+    <div class="sector-img institucional"></div>
+    <div class="sector-overlay"></div>
+    <span class="sector-num">03</span>
+    <div class="sector-content">
+      <span class="sector-tag caption-with-letter-spacing">Proyectos</span>
+      <h2 class="sector-title">Institucional</h2>
+      <p class="sector-desc">Desarrollamos productos y maquila de cacao de especialidad para marcas y proyectos gastronómicos con identidad propia.</p>
+      <a href="#" class="sector-cta">Conocer más</a>
+    </div>
+  </div>
+
+  <div class="sector-card">
+    <div class="sector-img hotel"></div>
+    <div class="sector-overlay"></div>
+    <span class="sector-num">04</span>
+    <div class="sector-content">
+      <span class="sector-tag caption-with-letter-spacing">Hospitalidad</span>
+      <h2 class="sector-title">Hotel</h2>
+      <p class="sector-desc">Amenidades y experiencias de cacao premium para hoteles boutique y cadenas que buscan diferenciarse.</p>
+      <a href="#" class="sector-cta">Conocer más</a>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     4. COLLECTION LIST — collection_list_UcRjkP
+     ═══════════════════════════════════════════ -->
+<section class="section-collection-list" id="tienda">
+  <div class="title-wrapper-with-link">
+    <h2 class="title">Colecciones</h2>
+    <a href="#" class="link-with-icon">Ver todo →</a>
+  </div>
+  <div class="collection-grid">
+
+    <div class="collection-card">
+      <div class="col-img barras"></div>
+      <div class="col-overlay"></div>
+      <div class="col-content">
+        <span class="col-tag caption-with-letter-spacing">Origen puro</span>
+        <h3 class="col-title">Barras de Chocolate de Origen</h3>
+        <p class="col-desc">Tabletas single-origin que revelan la complejidad aromática de cada región colombiana.</p>
+        <a href="#" class="col-link">Ver colección</a>
+      </div>
+    </div>
+
+    <div class="collection-card">
+      <div class="col-img ensamblajes"></div>
+      <div class="col-overlay"></div>
+      <div class="col-content">
+        <span class="col-tag caption-with-letter-spacing">Composición</span>
+        <h3 class="col-title">Ensamblajes</h3>
+        <p class="col-desc">Blends cuidadosamente construidos para crear perfiles sensoriales únicos e inesperados.</p>
+        <a href="#" class="col-link">Ver colección</a>
+      </div>
+    </div>
+
+    <div class="collection-card">
+      <div class="col-img composiciones"></div>
+      <div class="col-overlay"></div>
+      <div class="col-content">
+        <span class="col-tag caption-with-letter-spacing">Creación</span>
+        <h3 class="col-title">Composiciones</h3>
+        <p class="col-desc">Desarrollos creativos que combinan cacao de especialidad con ingredientes de temporada.</p>
+        <a href="#" class="col-link">Ver colección</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     5. VIDEO + TEXTO — custom_dynamic_content_3mQqwb
+     ═══════════════════════════════════════════ -->
+<section class="section-split" id="primero">
+  <div class="split-media">
+    <div class="video-placeholder v1">
+      <button class="deferred-media__poster-button"></button>
+      <span class="video-label caption-with-letter-spacing">Chocolate · Proceso</span>
+    </div>
+  </div>
+  <div class="split-text">
+    <p class="split-eyebrow caption-with-letter-spacing">Primero Cacao</p>
+    <h2 class="split-heading">El ritual de tomar<br>chocolate llevado al<br><em>siguiente nivel.</em></h2>
+    <p class="split-body">Nuestro rol como Cacao Makers centra el proceso creativo de la chocolatería en su única base indispensable: el cacao. Cada paso, desde el origen hasta la taza, es una expresión de rigor y pasión.</p>
+    <a href="#" class="button" style="align-self:flex-start;">Ver más</a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     6. PRODUCTOS — custom_dynamic_content_KkDby3
+     El Dorado 100% · Ventura 100% · Herencia 100%
+     ═══════════════════════════════════════════ -->
+<section class="section-products" id="taza">
+  <div class="title-wrapper-with-link">
+    <div>
+      <h2 class="title">Chocolates de Taza</h2>
+    </div>
+    <a href="#" class="link-with-icon">Ver todo →</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card-wrapper">
+      <div class="card">
+        <div class="card__media ptaza">
+          <div class="card__media-inner"><span class="card__media-num light">100%</span></div>
+          <div class="card__badge"><span class="badge">100%</span></div>
+        </div>
+        <div class="card__information">
+          <span class="card__vendor caption-with-letter-spacing">Meta</span>
+          <h3 class="card__heading">El Dorado</h3>
+          <p class="card__description">Tropical y jugoso. Cacao de taza de origen colombiano.</p>
+          <div class="card__bottom">
+            <span class="price">$69.000</span>
+            <button class="card__add">+ Añadir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card-wrapper">
+      <div class="card">
+        <div class="card__media ptaza2">
+          <div class="card__media-inner"><span class="card__media-num light">100%</span></div>
+          <div class="card__badge"><span class="badge">100%</span></div>
+        </div>
+        <div class="card__information">
+          <span class="card__vendor caption-with-letter-spacing">Caquetá</span>
+          <h3 class="card__heading">Ventura</h3>
+          <p class="card__description">Floral y complejo. Una experiencia sensorial inconfundible.</p>
+          <div class="card__bottom">
+            <span class="price">$69.000</span>
+            <button class="card__add">+ Añadir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card-wrapper">
+      <div class="card">
+        <div class="card__media ptaza3">
+          <div class="card__media-inner"><span class="card__media-num light">100%</span></div>
+          <div class="card__badge"><span class="badge">100%</span></div>
+        </div>
+        <div class="card__information">
+          <span class="card__vendor caption-with-letter-spacing">Arauca</span>
+          <h3 class="card__heading">Herencia</h3>
+          <p class="card__description">Profundo y terroso. El cacao en su expresión más pura.</p>
+          <div class="card__bottom">
+            <span class="price">$69.000</span>
+            <button class="card__add">+ Añadir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     7. VISÍTANOS — custom_dynamic_content_w94DJm
+     ═══════════════════════════════════════════ -->
+<section class="section-visit" id="tree">
+  <div class="visit-text">
+    <p class="visit-eyebrow caption-with-letter-spacing">Bogotá · Colombia</p>
+    <h2 class="visit-title">Visítanos en<br>nuestra<br><em>tienda.</em></h2>
+    <p class="visit-body">Descubre el mundo del barismo aplicado al cacao y otros desarrollos junto con aliados Disidente. Horarios y dirección disponibles en nuestra tienda de fábrica.</p>
+    <a href="#" class="button" style="align-self:flex-start;">Tree to Table</a>
+  </div>
+  <div class="visit-media">
+    <span class="visit-media-label caption-with-letter-spacing">Tienda · Bogotá</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     8. MARQUEE BAR — marquee_bar_tyVikh
+     ═══════════════════════════════════════════ -->
+<div class="section-marquee">
+  <p class="marquee__fixed-label caption-with-letter-spacing">Aliados de la gastronomía que crean con Cacao Disidente</p>
+  <div class="marquee__track-wrap">
+    <div class="marquee__track">
+      <span class="marquee__item">Afluente <span class="marquee__dot"></span></span>
+      <span class="marquee__item">El Chato <span class="marquee__dot"></span></span>
+      <span class="marquee__item">LEO <span class="marquee__dot"></span></span>
+      <span class="marquee__item">Mesa Franca <span class="marquee__dot"></span></span>
+      <span class="marquee__item">NIA Bakery <span class="marquee__dot"></span></span>
+      <span class="marquee__item">Oriente <span class="marquee__dot"></span></span>
+      <span class="marquee__item">Prudencia <span class="marquee__dot"></span></span>
+      <span class="marquee__item">Salvo Patria <span class="marquee__dot"></span></span>
+      <span class="marquee__item">Afluente <span class="marquee__dot"></span></span>
+      <span class="marquee__item">El Chato <span class="marquee__dot"></span></span>
+      <span class="marquee__item">LEO <span class="marquee__dot"></span></span>
+      <span class="marquee__item">Mesa Franca <span class="marquee__dot"></span></span>
+      <span class="marquee__item">NIA Bakery <span class="marquee__dot"></span></span>
+      <span class="marquee__item">Oriente <span class="marquee__dot"></span></span>
+      <span class="marquee__item">Prudencia <span class="marquee__dot"></span></span>
+      <span class="marquee__item">Salvo Patria <span class="marquee__dot"></span></span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     9. FAQ — component_faq_QxXKUM
+     ═══════════════════════════════════════════ -->
+<section class="section-faq">
+  <div>
+    <p class="faq__intro-label caption-with-letter-spacing">Preguntas frecuentes</p>
+    <h2 class="faq__intro-title">Todo lo que<br>quieres saber<br>sobre<br>nuestro cacao.</h2>
+    <p class="faq__intro-sub">Si tienes más preguntas, visítanos en nuestra tienda en Bogotá o escríbenos.</p>
+  </div>
+
+  <div class="faq__list">
+
+    <details class="faq-item" open>
+      <summary class="faq-question">
+        ¿De dónde proviene el cacao que utilizan?
+        <span class="faq-icon">+</span>
+      </summary>
+      <p class="faq-answer">Trabajamos con cacao de origen colombiano proveniente de regiones como Arauca, Guaviare, Meta, Caquetá y Putumayo. Colaboramos directamente con comunidades productoras, promoviendo prácticas sostenibles y pagando precios diferenciados por calidad.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-question">
+        ¿Desarrollan productos o hacen maquila para otras marcas?
+        <span class="faq-icon">+</span>
+      </summary>
+      <p class="faq-answer">Sí. Colaboramos con marcas y proyectos gastronómicos que quieren desarrollar productos a partir de cacao de especialidad colombiano. Si tienes una idea, completa el formulario explicando tu proyecto y nuestro equipo se pondrá en contacto contigo para asesorarte.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-question">
+        ¿Puedo probar sus productos antes de comprar?
+        <span class="faq-icon">+</span>
+      </summary>
+      <p class="faq-answer">Sí. Puedes visitarnos en nuestra tienda en Bogotá, donde podrás degustar nuestros productos y recibir recomendaciones de nuestro equipo.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-question">
+        ¿Realizan catas o experiencias de cacao?
+        <span class="faq-icon">+</span>
+      </summary>
+      <p class="faq-answer">Sí. En nuestra Bodega de Cacao en Bogotá organizamos catas, talleres y experiencias gastronómicas para quienes quieran conocer más sobre el universo del cacao colombiano.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-question">
+        ¿Hacen envíos a todo Colombia?
+        <span class="faq-icon">+</span>
+      </summary>
+      <p class="faq-answer">Sí. Realizamos envíos a todo el territorio nacional. Puedes hacer tu pedido directamente desde nuestra tienda online y recibirlo en la puerta de tu casa.</p>
+    </details>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer__grid">
+    <div>
+      <p class="footer__brand">Cacao Disidente</p>
+      <p class="footer__brand-sub caption-with-letter-spacing">Colombia · Tree to Table</p>
+      <p class="footer__tagline">Cacao Makers comprometidos con el origen colombiano. Trabajando en las cocinas más importantes del país.</p>
+      <div class="footer__langs">
+        <a href="#" class="footer__lang active">ES</a>
+        <a href="#" class="footer__lang">EN</a>
+        <a href="#" class="footer__lang">IT</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer__col-title caption-with-letter-spacing">Navegación</p>
+      <ul class="footer__links">
+        <li><a href="#">Tienda</a></li>
+        <li><a href="#">Primero Cacao</a></li>
+        <li><a href="#">Tree to Table</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__col-title caption-with-letter-spacing">Regiones de origen</p>
+      <ul class="footer__links">
+        <li><a href="#">Arauca</a></li>
+        <li><a href="#">Guaviare</a></li>
+        <li><a href="#">Meta</a></li>
+        <li><a href="#">Caquetá</a></li>
+        <li><a href="#">Putumayo</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer__col-title caption-with-letter-spacing">Contacto</p>
+      <ul class="footer__links">
+        <li><a href="#">Bogotá, Colombia</a></li>
+        <li><a href="#">Colaboraciones</a></li>
+        <li><a href="#">Prensa</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <hr class="footer__divider">
+  <div class="footer__bottom">
+    <span>© 2025 Cacao Disidente</span>
+    <span>Bogotá · Colombia</span>
+    <span>Hecho con cacao disidente</span>
+  </div>
+</footer>
+
+
+<script>
+  /* FAQ — sync icon state with native <details> */
+  document.querySelectorAll('details.faq-item').forEach(detail => {
+    detail.addEventListener('toggle', () => {
+      const icon = detail.querySelector('.faq-icon');
+      if (icon) icon.textContent = detail.open ? '×' : '+';
+    });
+  });
+
+  /* Scroll-reveal utility (mirrors Shopify scroll-trigger) */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(
+      '.collection-card, .product-card-wrapper, .sector-card'
+    ).forEach((el, i) => {
+      el.style.cssText = `opacity:0; transform:translateY(2rem); transition: opacity 0.6s ease ${i * 80}ms, transform 0.6s ease ${i * 80}ms`;
+      io.observe(el);
+    });
+  }
+</script>
+
+</body>
+</html>
